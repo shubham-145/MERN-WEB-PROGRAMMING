@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation </title>
+</head>
+<body align="center">
+    <h1>DOM Manipulation</h1>
+
+    <button onclick= "changeText()">Change Text</button>
+    <button onclick="resetText()">Reset Text</button><br><br>
+    <button onclick="changecolor()">Change Background Color</button><br><br>
+    <button onclick="changeStyle()">Change Style</button>
+    <script>
+
+        function changeText() {
+            const h1 = document.getElementsByTagName('h1')[0];
+            h1.innerText = "Hello World";
+        }
+
+        function resetText() {
+            const h1 = document.getElementsByTagName('h1')[0];
+            h1.innerText = "DOM Manipulation";
+        }
+
+        function changecolor() {
+            const colors = ["lightblue", "lightgreen", "lightyellow", "lightpink", "lightgray", "lightcoral", "lightseagreen", "lightsalmon", "lightsteelblue", "lightgoldenrodyellow"];
+            const color = document.getElementsByTagName('body');
+            color[0].style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function changeStyle() {
+            const h1 = document.getElementsByTagName('h1')[0];
+            h1.style.color = "Red";
+            h1.style.backgroundColor = "black";
+            h1.style.fontSize = "50px";
+            h1.style.fontFamily = "Arial, sans-serif";
+        }
+    </script>
+
+</body>
+</html>

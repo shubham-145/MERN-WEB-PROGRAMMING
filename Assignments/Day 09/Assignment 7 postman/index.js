@@ -107,6 +107,40 @@ app.put("/users/:id", async (req, res) => {
     }
 });
 
+app.put("/users/:id/status", async (req, res) => {
+    try {
+        const { status } = req.body;
+        const affectedRows = await updateUserStatus(req.params.id, status);
+        return res.status(200).json({
+            success: true,
+            message: "User status updated successfully",
+            affectedRows
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
+
+app.delete("/users/:id", async (req, res) => {
+    try {
+        const affectedRows = await deleteUser(req.params.id);
+
+        return res.status(200).json({
+            success: true,
+            message: "User deleted successfully",
+            affectedRows
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
+
 // =================USER MODEL TESTING========================
 // getAllUsers()
 // getUserById(1)
